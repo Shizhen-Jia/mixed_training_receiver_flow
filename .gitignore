@@ -60,6 +60,7 @@ credentials*.json
 *.xsa
 
 # Private/local artifacts and temporary output
+/AGENTS.md
 /.local/
 /tmp/
 /scratch/
