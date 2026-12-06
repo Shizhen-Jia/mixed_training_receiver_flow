@@ -16,6 +16,8 @@ cordic_iq cordic_rotate(cordic_input_t i, cordic_input_t q, cordic_phase_t phase
         2097152, 1238021, 654136, 332050, 166669, 83416, 41718, 20860,
         10430, 5215, 2608, 1304, 652, 326, 163, 81
     };
+    // ARRAY_PARTITION tells HLS to partition the angle array.
+    // The complete option makes all 16 entries independently accessible.
 #pragma HLS ARRAY_PARTITION variable=angle complete
     const coord_t in_x = prescale(i);
     const coord_t in_y = prescale(q);
