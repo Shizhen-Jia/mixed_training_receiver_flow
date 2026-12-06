@@ -111,4 +111,4 @@ The input `value` has 15 fractional bits. Multiplying by a coefficient with 24 f
 
 z >= 0， conter colck wise; z < 0, clockwise; 一圈有 \(2^{24}\) 个刻度，90° 恰好有 \(2^{22}\) 个刻度。因此，每凑满一个 90°，低 22 位就向高位进 1。195° 里有两个完整的 90°，所以读出二进制 10，即 quadrant = 2。后面的 switch 据此先转 180°。低 22 位用来算粗转后还差多少。
 
-#pragma HLS PIPELINE II=1 流水线
+#pragma HLS PIPELINE II=1 流水线 
