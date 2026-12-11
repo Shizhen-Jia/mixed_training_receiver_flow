@@ -5,7 +5,7 @@
 This project studies two complex receiver records containing copies of the same unknown interferer plus independent noise. It estimates their relative delay and Doppler, aligns them, learns noise-normalized weights, and combines the branches to suppress the common interference.
 
 **Contributor:** SJ00425 (individual project)\
-**Current stage:** Initial planning. There is no implemented HLS/RTL kernel, bitstream, board demonstration, or measured performance result in this repository yet.
+**Current stage:** The [M03 delay/Doppler aligner](blocks/alignment/spec.md) uses the [CORDIC rotator](blocks/cordic/spec.md) and feeds the [M06 weighted combiner](blocks/weighted_combiner/spec.md). A separate [FFT/IFFT](blocks/fft/spec.md) supports coarse acquisition. The six-module capture/replay receiver is still under development.
 
 ## Initial plan
 
@@ -55,7 +55,7 @@ The expanded plan describes proposed modules and acceptance criteria; it is not 
 4. Integrate PS weight learning, atomic configuration updates, and independent test replay.
 5. Compare fixed-point/C/RTL outputs and measure FPGA timing, resources, and throughput.
 
-The future validation suite will cover signed and fractional offsets, unequal noise, independent-test residual INR, numerical failure cases, backpressure, and reset. There are currently no build or test commands because implementation has not started. Generated tool projects, temporary captures, credentials, and submission archives are excluded by `.gitignore`; curated test vectors and result summaries should be committed when available.
+The [M03 verification guide](blocks/alignment/spec.md) covers matched FIR replay, the valid interval, filter noise gain and the M03-to-M06 stream test. The [M06 guide](blocks/weighted_combiner/spec.md) covers weight loading and residual IQ verification. Receiver-level validation will also cover acquisition failures and independent-test residual INR.
 
 ## Sources
 

@@ -1,3 +1,6 @@
+
+
+
 # CORDIC Reading Notes
 
 ## [cordic.h](../blocks/cordic/cordic.h)
@@ -45,24 +48,24 @@ After rotation, the real part exceeds the maximum 16-bit input value but fits wi
 
 **What is the smallest angle the `phase` input can specify?** One tick is $360^\circ / 2^{24} \approx 0.00002146^\circ$. The final rotation angle is the sum of the signed rotations across all 16 stages.
 
-| Stage $s$ | Shift factor $2^{-s}$ | Theoretical rotation $\arctan(2^{-s})$ (°) | `angle[stage]` (ticks) | Angle from ticks (°) |
-| ---: | ---: | ---: | ---: | ---: |
-| 0 | $2^{0} = 1$ | 45.00000000 | 2097152 | 45.00000000 |
-| 1 | $2^{-1} = 1/2$ | 26.56505118 | 1238021 | 26.56504869 |
-| 2 | $2^{-2} = 1/4$ | 14.03624347 | 654136 | 14.03623581 |
-| 3 | $2^{-3} = 1/8$ | 7.12501635 | 332050 | 7.12502003 |
-| 4 | $2^{-4} = 1/16$ | 3.57633437 | 166669 | 3.57632875 |
-| 5 | $2^{-5} = 1/32$ | 1.78991061 | 83416 | 1.78991318 |
-| 6 | $2^{-6} = 1/64$ | 0.89517371 | 41718 | 0.89517117 |
-| 7 | $2^{-7} = 1/128$ | 0.44761417 | 20860 | 0.44760704 |
-| 8 | $2^{-8} = 1/256$ | 0.22381050 | 10430 | 0.22380352 |
-| 9 | $2^{-9} = 1/512$ | 0.11190568 | 5215 | 0.11190176 |
-| 10 | $2^{-10} = 1/1024$ | 0.05595289 | 2608 | 0.05596161 |
-| 11 | $2^{-11} = 1/2048$ | 0.02797645 | 1304 | 0.02798080 |
-| 12 | $2^{-12} = 1/4096$ | 0.01398823 | 652 | 0.01399040 |
-| 13 | $2^{-13} = 1/8192$ | 0.00699411 | 326 | 0.00699520 |
-| 14 | $2^{-14} = 1/16384$ | 0.00349706 | 163 | 0.00349760 |
-| **15** | $2^{-15} = 1/32768$ | **0.00174853** | **81** | **0.00173807** |
+|  Stage $s$ | Shift factor $2^{-s}$ | Theoretical rotation $\arctan(2^{-s})$ (°) | `angle[stage]` (ticks) | Angle from ticks (°) |
+| -----------: | ----------------------: | --------------------------------------------: | -----------------------: | --------------------: |
+|            0 |           $2^{0} = 1$ |                                   45.00000000 |                  2097152 |           45.00000000 |
+|            1 |        $2^{-1} = 1/2$ |                                   26.56505118 |                  1238021 |           26.56504869 |
+|            2 |        $2^{-2} = 1/4$ |                                   14.03624347 |                   654136 |           14.03623581 |
+|            3 |        $2^{-3} = 1/8$ |                                    7.12501635 |                   332050 |            7.12502003 |
+|            4 |       $2^{-4} = 1/16$ |                                    3.57633437 |                   166669 |            3.57632875 |
+|            5 |       $2^{-5} = 1/32$ |                                    1.78991061 |                    83416 |            1.78991318 |
+|            6 |       $2^{-6} = 1/64$ |                                    0.89517371 |                    41718 |            0.89517117 |
+|            7 |      $2^{-7} = 1/128$ |                                    0.44761417 |                    20860 |            0.44760704 |
+|            8 |      $2^{-8} = 1/256$ |                                    0.22381050 |                    10430 |            0.22380352 |
+|            9 |      $2^{-9} = 1/512$ |                                    0.11190568 |                     5215 |            0.11190176 |
+|           10 |    $2^{-10} = 1/1024$ |                                    0.05595289 |                     2608 |            0.05596161 |
+|           11 |    $2^{-11} = 1/2048$ |                                    0.02797645 |                     1304 |            0.02798080 |
+|           12 |    $2^{-12} = 1/4096$ |                                    0.01398823 |                      652 |            0.01399040 |
+|           13 |    $2^{-13} = 1/8192$ |                                    0.00699411 |                      326 |            0.00699520 |
+|           14 |   $2^{-14} = 1/16384$ |                                    0.00349706 |                      163 |            0.00349760 |
+| **15** |   $2^{-15} = 1/32768$ |                          **0.00174853** |             **81** |  **0.00173807** |
 
 **Why 16 stages and 24 phase bits?** The loop runs 16 times, once for each shift from $s=0$ to $s=15$. In the table, $2^{-s}$ is the factor applied to a coordinate by that shift in ideal arithmetic. The corresponding rotation angle is $\arctan(2^{-s})$. Separately, the 24-bit phase format divides a full turn into $2^{24}$ ticks. To store an angle $\theta$ expressed in degrees, the code uses $\mathrm{round}((\theta/360^\circ)\,2^{24})$ ticks.
 
@@ -105,10 +108,28 @@ return (product + (1 << 15)) >> 16;
 
 The input `value` has 15 fractional bits. Multiplying by a coefficient with 24 fractional bits gives a product with $15+24=39$ fractional bits. The internal coordinate type `coord_t` uses 23 fractional bits, so `>> 16` removes the extra $39-23=16$ bits. Adding `1 << 15` before that shift rounds to the nearest representable coordinate, with exact ties rounded toward positive infinity.
 
-
 16 steps total 99.8812degree, why we need to add 45, 100+45 biggger then 90 smaller then 180 then first rotation to 90degree, 150+45, then first rotate to 180 degree
-
 
 z >= 0， conter colck wise; z < 0, clockwise; 一圈有 \(2^{24}\) 个刻度，90° 恰好有 \(2^{22}\) 个刻度。因此，每凑满一个 90°，低 22 位就向高位进 1。195° 里有两个完整的 90°，所以读出二进制 10，即 quadrant = 2。后面的 switch 据此先转 180°。低 22 位用来算粗转后还差多少。
 
-#pragma HLS PIPELINE II=1 流水线 
+#pragma HLS PIPELINE II=1 流水线
+`#pragma HLS ARRAY_PARTITION variable=angle complete`
+`#pragma HLS UNROLL`
+
+### How the three HLS directives work together
+
+One iteration of the outer `samples` loop reads one 64-bit AXI word, extracts I, Q, and phase, calls `cordic_rotate()`, and writes the rotated I and Q with the same frame-end flag. Inside that call, the `micro_rotate` loop performs 16 successive rotations on the same sample.
+
+| Directive and location                                                                                         | What it does in this design                                                                                                                                                                           |
+| -------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `ARRAY_PARTITION variable=angle complete`, after the angle table ([line 21](../blocks/cordic/cordic.cpp#L21)) | Makes all 16 angle entries independently accessible. Stage 0 uses `angle[0]`, stage 1 uses `angle[1]`, and so on. Each stage can obtain its angle without competing for a shared table port.      |
+| `UNROLL`, inside `micro_rotate` ([line 39](../blocks/cordic/cordic.cpp#L39))                                | Expands the 16 iterations into a chain of rotation stages. For one sample, each stage consumes the `x`, `y`, and `z` produced by its predecessor. HLS schedules that chain across clock cycles. |
+| `PIPELINE II=1`, inside `samples` ([line 65](../blocks/cordic/cordic.cpp#L65))                              | Requests a new sample iteration every clock cycle. Sample B can enter while sample A is still moving through the rotation stages.                                                                     |
+
+**How fast is the result?** The recorded synthesis achieved an initiation interval of **1 cycle** and a sample iteration latency of **14 cycles**. With continuous input and a ready receiver, A, B, and C can enter on consecutive cycles. Once the pipeline fills, their results can leave on consecutive cycles too. [Synthesis results](../blocks/cordic/spec.md#L71)
+
+The angle table is constant, and unrolling gives each stage a fixed index. HLS may therefore wire those constants directly even without `ARRAY_PARTITION`. Measuring the throughput benefit of that directive alone requires comparing synthesis runs with and without it under the same clock constraint.
+
+E:\advHDW\mixed_training_receiver_flow\blocks\fft\fft.cpp
+
+need  to verify the define of 1536 point fft
