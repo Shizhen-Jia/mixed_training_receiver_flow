@@ -1,9 +1,9 @@
 #include "fft.h"
 #include "vitis_fft_task.h"
 
-// Two signed components per core word: 17 input bits or 30 output bits each.
-using core_in_t = ap_uint<34>;
-using core_out_t = ap_uint<60>;
+    // Two signed components per core word: 17 input bits or 30 output bits each.
+    using core_in_t = ap_uint<34>;
+    using core_out_t = ap_uint<60>;
 
 static void read_frame(hls::stream<fft_word_t>& input, hls::stream<core_in_t> lanes[4],
                        bool inverse) {
