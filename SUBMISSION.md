@@ -1,8 +1,24 @@
-# Initial Plan Submission Guide
+# Hardware Design submissions
 
-This guide covers the **Initial Plan / Project Outline** assignment shown in the screenshot. The project is at the planning stage. SJ00425 is responsible for submitting the [initial plan](plans/initial_plan.md).
+## Final project
 
-## GitHub Repository and Submission Link
+The [final project directory](final/README.md) contains the four implemented blocks. Use this link and reading guide for the [final assignment](https://sdrangan.github.io/hwdesign/docs/projects/final.html).
+
+```text
+https://github.com/Shizhen-Jia/mixed_training_receiver_flow/tree/main/final
+
+Start with final/README.md. See plans/modules.md for the architecture and
+blocks/*/README.md for interfaces. The M03 to M06 replay test connects the
+two synthesized kernels. See results/README.md for goals and measurements
+and results/evidence.md for the corresponding simulation and synthesis reports.
+REPRODUCE.md explains how to rerun the tests.
+```
+
+## Earlier project outline
+
+The remaining sections document the original [initial plan](plans/initial_plan.md) assignment for SJ00425.
+
+### Initial plan link
 
 The project repository is [Shizhen-Jia/mixed_training_receiver_flow](https://github.com/Shizhen-Jia/mixed_training_receiver_flow).
 
@@ -14,7 +30,7 @@ https://github.com/Shizhen-Jia/mixed_training_receiver_flow/blob/main/plans/init
 
 Before grading, push the local plan to the repository's `main` branch and confirm that the repository is **public**. Sign out of GitHub or use a private browser window to verify that you can read the [plan file](https://github.com/Shizhen-Jia/mixed_training_receiver_flow/blob/main/plans/initial_plan.md). The link above is the intended submission URL. Confirm both the push and public access before using it.
 
-## Grading and Submission
+### Initial plan grading and submission
 
 1. Open the course's [LLM grader](https://llmgrader-e6o7.onrender.com/c/hwdesign/) and select the **Project Outline** question.
 2. Keep the high-reasoning model preselected for the question and set the timeout to **at least 100 seconds**.

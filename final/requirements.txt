@@ -1,0 +1,2 @@
+numpy==2.5.3
+waveflow @ git+https://github.com/sdrangan/waveflow.git@62dd73ce10be718468c48154749d3ccd3647d37c

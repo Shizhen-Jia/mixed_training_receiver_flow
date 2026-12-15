@@ -1,0 +1,13 @@
+build/
+.waveflow/
+__pycache__/
+*.py[cod]
+.Xil/
+*.jou
+*.log
+*.wdb
+*.vcd
+*.str
+*.dcp
+*.bit
+.venv/

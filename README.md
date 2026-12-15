@@ -1,5 +1,9 @@
 # Mixed Training Receiver Flow
 
+**[Hardware Design final project](final/README.md)** · [Verification results](final/results/README.md) · [Reproduction](final/REPRODUCE.md)
+
+The self-contained [final/](final/) directory covers the four implemented blocks and their tests. The rest of this repository tracks the broader receiver research project.
+
 **Two-branch interference cancellation with a modular FPGA/PS architecture.**
 
 This project studies two complex receiver records containing copies of the same unknown interferer plus independent noise. It estimates their relative delay and Doppler, aligns them, learns noise-normalized weights, and combines the branches to suppress the common interference.
