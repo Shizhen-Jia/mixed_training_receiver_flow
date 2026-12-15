@@ -61,6 +61,7 @@ credentials*.json
 
 # Private/local artifacts and temporary output
 /AGENTS.md
+/Presentation/
 /.local/
 /tmp/
 /scratch/
